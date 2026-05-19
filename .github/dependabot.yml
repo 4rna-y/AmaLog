@@ -5,11 +5,13 @@ updates:
     directory: "/backend"
     schedule:
       interval: "daily"
+    versioning-strategy: increase
 
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
       interval: "daily"
+    versioning-strategy: increase
 
   - package-ecosystem: "docker-compose"
     directory: "/"

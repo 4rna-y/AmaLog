@@ -17,9 +17,11 @@ const AdminBlogList: React.FC<BlogListProps> = ({ tag }) =>
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    useEffect(() => {
+    const [prevTag, setPrevTag] = useState(tag);
+    if (tag !== prevTag) {
+        setPrevTag(tag);
         setPage(1);
-    }, [tag]);
+    }
 
     useEffect(() => {
         const fetchBlogs = async () => {

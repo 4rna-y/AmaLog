@@ -1,7 +1,5 @@
 'use client';
 
-import { ImgApi } from "@/api/img";
-import Image from "next/image";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
