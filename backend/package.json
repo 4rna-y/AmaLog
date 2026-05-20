@@ -19,7 +19,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "dotenv": "^17.4.2",
     "elysia": "^1.4.13",
-    "elysia-rate-limit": "^4.4.2",
+    "elysia-rate-limit": "^4.6.2",
     "pg": "^8.13.1",
     "prismabox": "^1.1.25",
     "react": "^19.2.6",
