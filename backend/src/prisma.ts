@@ -11,6 +11,14 @@ Buffer.byteLength = function(str: any, ...args: any[]) {
     return originalByteLength(str, ...args);
 } as any;
 
+const originalWrite = Buffer.prototype.write;
+Buffer.prototype.write = function(str: any, ...args: any[]) {
+    if (typeof str === 'object' && str !== null && !Buffer.isBuffer(str) && !(str instanceof ArrayBuffer)) {
+        str = String(str);
+    }
+    return originalWrite.call(this, str, ...args);
+} as any;
+
 const connectionString = process.env.DATABASE_URL;
 const pool = new pg.Pool({ connectionString });
 const adapter = new PrismaPg(pool);

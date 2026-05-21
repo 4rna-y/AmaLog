@@ -12,6 +12,14 @@ Buffer.byteLength = function(str: any, ...args: any[]) {
     return originalByteLength(str, ...args);
 } as any;
 
+const originalWrite = Buffer.prototype.write;
+Buffer.prototype.write = function(str: any, ...args: any[]) {
+    if (typeof str === 'object' && str !== null && !Buffer.isBuffer(str) && !(str instanceof ArrayBuffer)) {
+        str = String(str);
+    }
+    return originalWrite.call(this, str, ...args);
+} as any;
+
 const testDatabaseUrl = process.env.DATABASE_URL || "postgresql://user:postgres@db:5432/mydb_test";
 process.env.DATABASE_URL = testDatabaseUrl;
 process.env.ADMIN_EMAIL = "admin@example.com";
