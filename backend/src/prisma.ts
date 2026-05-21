@@ -1,6 +1,5 @@
 import { PrismaClient } from "./generated/client/client.js";
 import { PrismaPg } from "@prisma/adapter-pg";
-import pg from "pg";
 
 // Monkey-patch to fix Prisma 7 + Bun 1.2+ + pg ERR_INVALID_ARG_TYPE bug
 const originalByteLength = Buffer.byteLength;
@@ -20,11 +19,9 @@ Buffer.prototype.write = function(str: any, ...args: any[]) {
 } as any;
 
 const connectionString = process.env.DATABASE_URL;
-const pool = new pg.Pool({ connectionString });
-const adapter = new PrismaPg(pool);
 
 const globalInst = global as unknown as { prisma: PrismaClient };
 
-export const prisma = globalInst.prisma || new PrismaClient({ adapter: new PrismaPg(new pg.Pool({ connectionString })) });
+export const prisma = globalInst.prisma || new PrismaClient({ adapter: new PrismaPg(connectionString) });
 
 if (process.env.NODE_ENV !== "production") globalInst.prisma = prisma;

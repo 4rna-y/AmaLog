@@ -1,6 +1,5 @@
 import { PrismaClient } from "../generated/client/client.js";
 import { PrismaPg } from "@prisma/adapter-pg";
-import pg from "pg";
 import { execSync } from "child_process";
 
 // Monkey-patch to fix Prisma 7 + Bun 1.2+ + pg ERR_INVALID_ARG_TYPE bug
@@ -20,13 +19,13 @@ Buffer.prototype.write = function(str: any, ...args: any[]) {
     return originalWrite.call(this, str, ...args);
 } as any;
 
-const testDatabaseUrl = process.env.DATABASE_URL || "postgresql://user:postgres@db:5432/mydb_test";
+const testDatabaseUrl = process.env.DATABASE_URL || "postgresql://user:postgres@localhost:5434/mydb_test";
+console.log("Using test database URL:", testDatabaseUrl);
 process.env.DATABASE_URL = testDatabaseUrl;
 process.env.ADMIN_EMAIL = "admin@example.com";
 process.env.JWT_SECRET = "test-secret";
 
-const testPool = new pg.Pool({ connectionString: testDatabaseUrl });
-const testAdapter = new PrismaPg(testPool);
+const testAdapter = new PrismaPg(testDatabaseUrl);
 
 export const testPrisma = new PrismaClient({ adapter: testAdapter });
 
@@ -59,5 +58,4 @@ export async function cleanupTestDatabase() {
 
 export async function disconnectTestDatabase() {
     await testPrisma.$disconnect();
-    await testPool.end();
 }
