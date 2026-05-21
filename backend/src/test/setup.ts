@@ -3,6 +3,15 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import pg from "pg";
 import { execSync } from "child_process";
 
+// Monkey-patch to fix Prisma 7 + Bun 1.2+ + pg ERR_INVALID_ARG_TYPE bug
+const originalByteLength = Buffer.byteLength;
+Buffer.byteLength = function(str: any, ...args: any[]) {
+    if (typeof str === 'object' && str !== null && !Buffer.isBuffer(str) && !(str instanceof ArrayBuffer)) {
+        str = String(str);
+    }
+    return originalByteLength(str, ...args);
+} as any;
+
 const testDatabaseUrl = process.env.DATABASE_URL || "postgresql://user:postgres@db:5432/mydb_test";
 process.env.DATABASE_URL = testDatabaseUrl;
 process.env.ADMIN_EMAIL = "admin@example.com";
