@@ -18,7 +18,7 @@
     "@prisma/client": "^7.8.0",
     "@resvg/resvg-js": "^2.6.2",
     "dotenv": "^17.4.2",
-    "elysia": "^1.4.13",
+    "elysia": "^1.4.28",
     "elysia-rate-limit": "^4.6.2",
     "pg": "^8.21.0",
     "prismabox": "^1.1.26",
